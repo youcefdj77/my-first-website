@@ -17,7 +17,7 @@ const menuData = [
         time: "20 دقيقة",
         cal: "850 سعرة",
         desc: "عجينة مخمرة 24 ساعة مخبوزة على الحطب مع صلصة الطماطم الإيطالية وجبن الموزاريلا الطازج.",
-        image: "https://unsplash.com"
+        image: "images/pizz.jpeg"
     },
     {
         id: 3,
