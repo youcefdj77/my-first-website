@@ -1,80 +1,143 @@
-// 1. تبديل الوضع الليلي وحفظ الاختيار
-const themeToggle = document.getElementById('theme-toggle');
-if (localStorage.getItem('theme') === 'dark') {
-    document.body.classList.add('dark');
-    themeToggle.textContent = '☀️';
+// قاعدة بيانات الأطباق بالصور
+const menuData = [
+    {
+        id: 1,
+        name: "برغر اللحم المشوي الكلاسيكي",
+        category: "burgers",
+        price: 850,
+        desc: "قطعة لحم بقري طازجة مشوية على اللهب مع جبن الشيدر وصلصة خاصة.",
+        image: "https://unsplash.com"
+    },
+    {
+        id: 2,
+        name: "بيتزا مارغريتا الإيطالية",
+        category: "pizza",
+        price: 900,
+        desc: "عجينة رقيقة مقرمشة مع صلصة الطماطم الطازجة وجبن الموزاريلا والريحان.",
+        image: "https://unsplash.com"
+    },
+    {
+        id: 3,
+        name: "مشويات مشكلة على الفحم",
+        category: "grills",
+        price: 1600,
+        desc: "تشكيلة فاخرة من الكباب وقطع اللحم المتبلة تقدم مع الخضار المشوية.",
+        image: "https://unsplash.com"
+    },
+    {
+        id: 4,
+        name: "كيكة الشوكولاتة السائلة",
+        category: "desserts",
+        price: 550,
+        desc: "حلوى الشوكولاتة الدافئة المحشوة بالكريمة الغنية مع رشة كاكاو.",
+        image: "https://unsplash.com"
+    },
+    {
+        id: 5,
+        name: "برغر الدجاج المقرمش",
+        category: "burgers",
+        price: 750,
+        desc: "صدر دجاج مقرمش متبل بالتوابل الخاصة مع الخس الطازج والمايونيز.",
+        image: "https://unsplash.com"
+    },
+    {
+        id: 6,
+        name: "بيتزا البيبروني الحارة",
+        category: "pizza",
+        price: 1100,
+        desc: "شرائح البيبروني المدخنة مع طبقة وفيرة من الجبن الذائب والأوريغانو.",
+        image: "https://unsplash.com"
+    }
+];
+
+const menuGrid = document.getElementById('menu-grid');
+const filterBtns = document.querySelectorAll('.filter-btn');
+let cart = [];
+
+// عرض الأطباق في الصفحة
+function displayMenu(items) {
+    menuGrid.innerHTML = items.map(item => `
+        <div class="food-card">
+            <img src="${item.image}" alt="${item.name}" class="food-img">
+            <div class="food-info">
+                <div class="food-header">
+                    <h3>${item.name}</h3>
+                    <span class="price">${item.price} دج</span>
+                </div>
+                <p class="food-desc">${item.desc}</p>
+                <button class="add-to-cart" onclick="addToCart(${item.id})">+ أضف إلى السلة</button>
+            </div>
+        </div>
+    `).join('');
 }
 
-themeToggle.addEventListener('click', () => {
-    document.body.classList.toggle('dark');
-    const isDark = document.body.classList.contains('dark');
-    themeToggle.textContent = isDark ? '☀️' : '🌙';
-    localStorage.setItem('theme', isDark ? 'dark' : 'light');
-});
-
-// 2. فلترة المشاريع حسب التصنيف
-const filterBtns = document.querySelectorAll('.filter-btn');
-const projectCards = document.querySelectorAll('.project-card');
-
+// تشغيل الفلترة حسب التصنيف
 filterBtns.forEach(btn => {
     btn.addEventListener('click', () => {
         filterBtns.forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
-        const filter = btn.getAttribute('data-filter');
-
-        projectCards.forEach(card => {
-            if (filter === 'all' || card.getAttribute('data-category') === filter) {
-                card.style.display = 'block';
-            } else {
-                card.style.display = 'none';
-            }
-        });
+        const category = btn.getAttribute('data-category');
+        
+        if (category === 'all') {
+            displayMenu(menuData);
+        } else {
+            const filtered = menuData.filter(item => item.category === category);
+            displayMenu(filtered);
+        }
     });
 });
 
-// 3. تطبيق إدارة المهام مع الحفظ الدائم في المتصفح (LocalStorage)
-const taskInput = document.getElementById('task-input');
-const addTaskBtn = document.getElementById('add-task-btn');
-const taskList = document.getElementById('task-list');
+// إدارة سلة الطلبات
+const cartSidebar = document.getElementById('cart-sidebar');
+const cartBtn = document.getElementById('cart-btn');
+const closeCart = document.getElementById('close-cart');
+const cartItemsList = document.getElementById('cart-items');
+const cartCount = document.getElementById('cart-count');
+const cartTotal = document.getElementById('cart-total');
 
-let tasks = JSON.parse(localStorage.getItem('myTasks')) || ['تطوير موقعي الأول', 'نشر الموقع على GitHub'];
+cartBtn.addEventListener('click', () => cartSidebar.classList.add('open'));
+closeCart.addEventListener('click', () => cartSidebar.classList.remove('open'));
 
-function renderTasks() {
-    taskList.innerHTML = '';
-    tasks.forEach((task, index) => {
-        const li = document.createElement('li');
-        li.innerHTML = `
-            <span>${task}</span>
-            <button class="delete-task" onclick="removeTask(${index})">حذف</button>
-        `;
-        taskList.appendChild(li);
-    });
-    localStorage.setItem('myTasks', JSON.stringify(tasks));
-}
-
-addTaskBtn.addEventListener('click', () => {
-    const text = taskInput.value.trim();
-    if (text !== '') {
-        tasks.push(text);
-        taskInput.value = '';
-        renderTasks();
-    }
-});
-
-window.removeTask = function(index) {
-    tasks.splice(index, 1);
-    renderTasks();
+window.addToCart = function(id) {
+    const product = menuData.find(item => item.id === id);
+    cart.push(product);
+    updateCartUI();
+    cartSidebar.classList.add('open');
 };
 
-renderTasks();
+window.removeFromCart = function(index) {
+    cart.splice(index, 1);
+    updateCartUI();
+};
 
-// 4. معالجة نموذج التواصل
-const contactForm = document.getElementById('contact-form');
-const feedback = document.getElementById('form-feedback');
+function updateCartUI() {
+    cartCount.textContent = cart.length;
+    cartItemsList.innerHTML = cart.map((item, index) => `
+        <li>
+            <div>
+                <strong>${item.name}</strong><br>
+                <small>${item.price} دج</small>
+            </div>
+            <button onclick="removeFromCart(${index})" style="color:red; background:none; border:none; cursor:pointer;">حذف</button>
+        </li>
+    `).join('');
 
-contactForm.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const name = document.getElementById('sender-name').value;
-    feedback.textContent = `شكراً لك يا ${name}! تم استلام رسالتك بنجاح.`;
-    contactForm.reset();
+    const total = cart.reduce((sum, item) => sum + item.price, 0);
+    cartTotal.textContent = `${total} دج`;
+}
+
+document.getElementById('checkout-btn').addEventListener('click', () => {
+    if (cart.length === 0) return alert('السلة فارغة حالياً!');
+    alert('تم إرسال طلبك بنجاح! شكراً لتعاملك معنا.');
+    cart = [];
+    updateCartUI();
+    cartSidebar.classList.remove('open');
 });
+
+// الوضع الليلي
+document.getElementById('theme-toggle').addEventListener('click', () => {
+    document.body.classList.toggle('dark');
+});
+
+// عرض جميع الأطباق عند فتح الموقع
+displayMenu(menuData);

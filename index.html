@@ -3,92 +3,70 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>منصتي الاحترافية | مطور ويب</title>
+    <title>مطعم الذواقة | قائمة الطعام</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <!-- شريط التنقل العلوي -->
+    <!-- شريط التنقل مع أيقونة السلة -->
     <header class="navbar">
-        <div class="logo">Dev<span>Studio</span></div>
+        <div class="logo">مطعم <span>الذواقة</span></div>
         <nav>
             <ul class="nav-links">
                 <li><a href="#hero">الرئيسية</a></li>
-                <li><a href="#projects">أعمالي</a></li>
-                <li><a href="#todo-app">تطبيق المهام</a></li>
-                <li><a href="#contact">تواصل معي</a></li>
+                <li><a href="#menu">قائمة الطعام</a></li>
             </ul>
         </nav>
-        <button id="theme-toggle" class="icon-btn">🌙</button>
+        <div class="nav-actions">
+            <button id="theme-toggle" class="icon-btn">🌙</button>
+            <button id="cart-btn" class="cart-btn">🛒 السلة (<span id="cart-count">0</span>)</button>
+        </div>
     </header>
 
-    <!-- الواجهة الرئيسية (Hero) -->
+    <!-- الواجهة الترحيبية بالصورة -->
     <section id="hero" class="hero">
-        <div class="hero-content">
-            <span class="badge">متاح للعمل الحر والمشاريع</span>
-            <h1>أبني تجارب رقمية حديثة وسريعة على الويب</h1>
-            <p>مطور واجهات أمامية أعمل من بيئة سحابية متكاملة لتحويل الأفكار إلى مواقع حقيقية متجاوبة مع جميع الشاشات.</p>
-            <div class="hero-btns">
-                <a href="#projects" class="btn primary">استكشف أعمالي</a>
-                <a href="#contact" class="btn secondary">تواصل معي</a>
-            </div>
+        <div class="hero-overlay">
+            <span class="badge">طازج ويُحضّر يومياً</span>
+            <h1>نكهات أصيلة تُحضّر بشغف</h1>
+            <p>اكتشف تشكيلتنا المختارة من المشويات، البرغر، البيتزا، والحلويات الفاخرة.</p>
+            <a href="#menu" class="btn primary">تصفح القائمة الآن</a>
         </div>
     </section>
 
-    <!-- قسم معرض الأعمال مع الفلترة -->
-    <section id="projects" class="section">
-        <h2 class="section-title">أبرز المشاريع</h2>
+    <!-- قسم قائمة الطعام المصورة -->
+    <section id="menu" class="section">
+        <h2 class="section-title">قائمة الأطباق</h2>
+        
+        <!-- أزرار فلترة الأصناف -->
         <div class="filter-buttons">
-            <button class="filter-btn active" data-filter="all">الكل</button>
-            <button class="filter-btn" data-filter="web">مواقع ويب</button>
-            <button class="filter-btn" data-filter="app">تطبيقات تفاعلية</button>
+            <button class="filter-btn active" data-category="all">الكل</button>
+            <button class="filter-btn" data-category="burgers">برغر</button>
+            <button class="filter-btn" data-category="pizza">بيتزا</button>
+            <button class="filter-btn" data-category="grills">مشويات</button>
+            <button class="filter-btn" data-category="desserts">حلويات</button>
         </div>
 
-        <div class="projects-grid">
-            <div class="project-card" data-category="web">
-                <div class="card-tag">موقع ويب</div>
-                <h3>متجر إلكتروني متجاوب</h3>
-                <p>تصميم واجهة متجر متكاملة مع سلة مشتريات وتصميم متوافق مع الهواتف.</p>
-            </div>
-            <div class="project-card" data-category="app">
-                <div class="card-tag">تطبيق تفاعلي</div>
-                <h3>لوحة تحكم وإحصائيات</h3>
-                <p>تطبيق لإدارة البيانات وعرض الرسوم البيانية بشكل لحظي وسريع.</p>
-            </div>
-            <div class="project-card" data-category="web">
-                <div class="card-tag">موقع ويب</div>
-                <h3>منصة مدونة تقنية</h3>
-                <p>موقع لنشر المقالات البرمجية مع نظام بحث وتصنيفات متعددة.</p>
-            </div>
-        </div>
+        <!-- شبكة الأطباق المصورة (تُملأ برمجياً من JavaScript) -->
+        <div id="menu-grid" class="menu-grid"></div>
     </section>
 
-    <!-- ميزة برمجية حقيقية: قائمة مهام تحفظ بياناتها تلقائياً -->
-    <section id="todo-app" class="section bg-alt">
-        <h2 class="section-title">جرّب تطبيقي المصغر (مدير المهام)</h2>
-        <p class="section-subtitle">أضف مهامك هنا؛ سيتم حفظها في متصفحك حتى لو أغلقت الصفحة!</p>
-        <div class="todo-container">
-            <div class="todo-input-group">
-                <input type="text" id="task-input" placeholder="اكتب مهمة جديدة هنا...">
-                <button id="add-task-btn" class="btn primary">إضافة</button>
-            </div>
-            <ul id="task-list"></ul>
+    <!-- نافذة سلة الطلبات الجانبية -->
+    <aside id="cart-sidebar" class="cart-sidebar">
+        <div class="cart-header">
+            <h3>سلة طلباتك</h3>
+            <button id="close-cart" class="close-btn">✕</button>
         </div>
-    </section>
-
-    <!-- نموذج التواصل -->
-    <section id="contact" class="section">
-        <h2 class="section-title">تواصل معي</h2>
-        <form id="contact-form" class="contact-form">
-            <input type="text" id="sender-name" placeholder="الاسم الكامل" required>
-            <input type="email" id="sender-email" placeholder="البريد الإلكتروني" required>
-            <textarea id="sender-msg" rows="4" placeholder="تفاصيل رسالتك أو مشروعك..." required></textarea>
-            <button type="submit" class="btn primary">إرسال الرسالة</button>
-            <p id="form-feedback" class="feedback-msg"></p>
-        </form>
-    </section>
+        <ul id="cart-items" class="cart-items"></ul>
+        <div class="cart-footer">
+            <div class="total-row">
+                <span>المجموع الكلي:</span>
+                <span id="cart-total">0 دج</span>
+            </div>
+            <button id="checkout-btn" class="btn primary full-width">تأكيد الطلب</button>
+        </div>
+    </aside>
 
     <footer>
-        <p>تم التطوير بالكامل عبر Chromebook و GitHub Codespaces © 2026</p>
+        <p>جميع الحقوق محفوظة © مطعم الذواقة 2026</p>
     </footer>
 
     <script src="script.js"></script>
