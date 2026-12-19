@@ -3,31 +3,93 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>موقعي الشخصي</title>
+    <title>منصتي الاحترافية | مطور ويب</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <nav class="navbar">
-        <h2>موقعي</h2>
-        <ul>
-            <li><a href="#about">عني</a></li>
-            <li><a href="#skills">مهاراتي</a></li>
-            <li><a href="#contact">تواصل</a></li>
-        </ul>
-    </nav>
+    <!-- شريط التنقل العلوي -->
+    <header class="navbar">
+        <div class="logo">Dev<span>Studio</span></div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="#hero">الرئيسية</a></li>
+                <li><a href="#projects">أعمالي</a></li>
+                <li><a href="#todo-app">تطبيق المهام</a></li>
+                <li><a href="#contact">تواصل معي</a></li>
+            </ul>
+        </nav>
+        <button id="theme-toggle" class="icon-btn">🌙</button>
+    </header>
 
-    <main class="card" id="about">
-        <h1>مرحباً، أنا مطور ويب مبتدئ</h1>
-        <p id="bio-text">أقوم ببناء مواقع حديثة باستخدام جهاز Chromebook وبيئة GitHub Codespaces.</p>
-        
-        <div class="skills" id="skills">
-            <span>HTML</span>
-            <span>CSS</span>
-            <span>JavaScript</span>
+    <!-- الواجهة الرئيسية (Hero) -->
+    <section id="hero" class="hero">
+        <div class="hero-content">
+            <span class="badge">متاح للعمل الحر والمشاريع</span>
+            <h1>أبني تجارب رقمية حديثة وسريعة على الويب</h1>
+            <p>مطور واجهات أمامية أعمل من بيئة سحابية متكاملة لتحويل الأفكار إلى مواقع حقيقية متجاوبة مع جميع الشاشات.</p>
+            <div class="hero-btns">
+                <a href="#projects" class="btn primary">استكشف أعمالي</a>
+                <a href="#contact" class="btn secondary">تواصل معي</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم معرض الأعمال مع الفلترة -->
+    <section id="projects" class="section">
+        <h2 class="section-title">أبرز المشاريع</h2>
+        <div class="filter-buttons">
+            <button class="filter-btn active" data-filter="all">الكل</button>
+            <button class="filter-btn" data-filter="web">مواقع ويب</button>
+            <button class="filter-btn" data-filter="app">تطبيقات تفاعلية</button>
         </div>
 
-        <button id="theme-btn">تغيير مظهر الصفحة</button>
-    </main>
+        <div class="projects-grid">
+            <div class="project-card" data-category="web">
+                <div class="card-tag">موقع ويب</div>
+                <h3>متجر إلكتروني متجاوب</h3>
+                <p>تصميم واجهة متجر متكاملة مع سلة مشتريات وتصميم متوافق مع الهواتف.</p>
+            </div>
+            <div class="project-card" data-category="app">
+                <div class="card-tag">تطبيق تفاعلي</div>
+                <h3>لوحة تحكم وإحصائيات</h3>
+                <p>تطبيق لإدارة البيانات وعرض الرسوم البيانية بشكل لحظي وسريع.</p>
+            </div>
+            <div class="project-card" data-category="web">
+                <div class="card-tag">موقع ويب</div>
+                <h3>منصة مدونة تقنية</h3>
+                <p>موقع لنشر المقالات البرمجية مع نظام بحث وتصنيفات متعددة.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ميزة برمجية حقيقية: قائمة مهام تحفظ بياناتها تلقائياً -->
+    <section id="todo-app" class="section bg-alt">
+        <h2 class="section-title">جرّب تطبيقي المصغر (مدير المهام)</h2>
+        <p class="section-subtitle">أضف مهامك هنا؛ سيتم حفظها في متصفحك حتى لو أغلقت الصفحة!</p>
+        <div class="todo-container">
+            <div class="todo-input-group">
+                <input type="text" id="task-input" placeholder="اكتب مهمة جديدة هنا...">
+                <button id="add-task-btn" class="btn primary">إضافة</button>
+            </div>
+            <ul id="task-list"></ul>
+        </div>
+    </section>
+
+    <!-- نموذج التواصل -->
+    <section id="contact" class="section">
+        <h2 class="section-title">تواصل معي</h2>
+        <form id="contact-form" class="contact-form">
+            <input type="text" id="sender-name" placeholder="الاسم الكامل" required>
+            <input type="email" id="sender-email" placeholder="البريد الإلكتروني" required>
+            <textarea id="sender-msg" rows="4" placeholder="تفاصيل رسالتك أو مشروعك..." required></textarea>
+            <button type="submit" class="btn primary">إرسال الرسالة</button>
+            <p id="form-feedback" class="feedback-msg"></p>
+        </form>
+    </section>
+
+    <footer>
+        <p>تم التطوير بالكامل عبر Chromebook و GitHub Codespaces © 2026</p>
+    </footer>
 
     <script src="script.js"></script>
 </body>
